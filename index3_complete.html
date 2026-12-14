@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>离笔尖越来越远｜互动叙事</title>
+<style>
+
+:root{--bg:#090a0c;--fg:#f2f0eb;--muted:#92969b;--acid:#d8ff58;--line:#383c40}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;-webkit-text-size-adjust:100%;background:var(--bg);color:var(--fg);font-family:"Songti SC","STSong","Noto Serif CJK SC",serif}body{overflow:hidden}button,input{font:inherit;-webkit-appearance:none;appearance:none}button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button{cursor:pointer}
+.screen{position:absolute;inset:0;min-height:100svh;padding:clamp(22px,5vw,68px);display:none;overflow:auto}.screen.active{display:flex;flex-direction:column;animation:enter .65s ease both}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.kicker,.mono{font-family:"Space Mono",monospace;letter-spacing:.12em}.kicker{font-size:10px;color:var(--muted);display:flex;justify-content:space-between;gap:12px}.progress{display:flex;gap:6px}.progress i{width:22px;height:2px;background:#383c40}.progress i.on{background:var(--acid)}
+h1,h2,p{margin-top:0}h1{font-size:clamp(42px,7.5vw,100px);line-height:1.13;letter-spacing:-.055em;font-weight:500}h2{font-size:clamp(30px,5vw,62px);line-height:1.25;font-weight:500;letter-spacing:-.04em}.sub{color:#aeb1b5;line-height:1.9;font-size:14px}.small{font-size:11px;color:var(--muted);line-height:1.8}.acid{color:var(--acid)}
+button.primary{border:1px solid var(--acid);background:var(--acid);color:#10110d;padding:13px 23px;font-weight:700}button.primary:hover{background:transparent;color:var(--acid)}button.ghost{border:1px solid #555;background:transparent;color:var(--fg);padding:11px 19px}button.ghost:hover{border-color:var(--acid);color:var(--acid)}button:disabled{opacity:.3;cursor:not-allowed}
+.footer{margin-top:auto;padding-top:24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+#s1{background:radial-gradient(ellipse at 50% 45%,#1d2226 0%,#090a0c 62%)}.hero{margin:auto;width:min(900px,100%);text-align:center;padding:35px 0}.hero h1{margin:24px 0}.cursor{display:inline-block;width:2px;height:1em;background:var(--acid);vertical-align:-.12em;animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}
+.typebox{margin:30px auto 0;width:min(500px,100%);border-bottom:1px solid #65696d;padding:14px 6px;display:flex;gap:12px;text-align:left}.typebox span{color:var(--muted);font:12px ui-monospace,Menlo,Consolas,monospace}.typebox input{background:none;border:0;outline:0;color:var(--acid);font:26px ui-monospace,Menlo,Consolas,monospace;width:100%}.candidates{height:58px;display:flex;align-items:center;justify-content:center;gap:10px;margin:10px auto}.candidate{padding:8px 20px;border:1px solid #45494d;color:#aeb1b5;background:#111416}.candidate.selected{border-color:var(--acid);color:var(--acid);box-shadow:0 0 24px #d8ff5820}.feedback{min-height:26px;color:var(--acid);font-size:13px}.shake{animation:shake .32s}@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+#s2{background:#0b0d10}.s2-layout{width:min(1000px,100%);margin:auto;display:grid;grid-template-columns:.8fr 1.2fr;gap:7vw;align-items:center}.readout{font:10px ui-monospace,Menlo,Consolas,monospace;color:var(--acid);letter-spacing:.1em;margin:20px 0}.readout:before{content:"";display:inline-block;width:7px;height:7px;background:var(--acid);border-radius:50%;margin-right:9px;box-shadow:0 0 12px var(--acid)}
+.machinebox{border:1px solid #3a3e43;background:#101316;padding:22px;min-height:355px;position:relative;overflow:hidden}.machinebox:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 5px,#fff05 6px);pointer-events:none}.machine-input{display:flex;gap:12px;border-bottom:1px solid #45494d;padding:10px 0 18px}.machine-input input{background:none;border:0;outline:0;color:var(--acid);font:19px ui-monospace,Menlo,Consolas,monospace;width:100%}.suggestions{display:grid;gap:8px;margin-top:18px}.suggestion{background:#1a1e22;border:1px solid transparent;color:#d8dadd;text-align:left;padding:12px;font-size:13px;transition:.2s}.suggestion:hover{border-color:var(--acid);transform:translateX(4px)}
+#s3{background:#e9e5da;color:#24231f}.paper-wrap{width:min(900px,100%);margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.paper{background:#f8f6ef;min-height:350px;padding:16px;box-shadow:0 18px 60px #0002;transform:rotate(-.5deg);position:relative}.paper:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.15;background-image:radial-gradient(#827c6e .6px,transparent .7px);background-size:5px 5px}#writingCanvas{width:100%;height:315px;display:block;touch-action:none;cursor:crosshair;position:relative;z-index:1}.pinyin{font:clamp(25px,4vw,40px) ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;line-height:1.6;margin:20px 0}.paper-wrap .sub{color:#66635d}.paper-wrap .kicker,.paper-wrap .small{color:#77746d}.paper.fading{animation:fadePaper 4s forwards}@keyframes fadePaper{to{filter:blur(8px);opacity:.18;transform:rotate(2deg) scale(.97)}}
+#s4{background:#0c0d0f}.split{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#34373a;flex:1;min-height:420px;margin-top:28px}.word-side{padding:clamp(20px,4vw,48px);overflow:hidden}.word-side.hot{background:#111417}.word-side.deep{background:#171818}.word-side h3{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.13em;color:#92979a;margin:0 0 24px}.word-cloud{display:flex;flex-wrap:wrap;gap:12px;align-content:flex-start}.word{font-size:clamp(18px,2.5vw,32px);padding:8px 11px;border:1px solid #34383b;color:#c7c9c9}.hot .word{animation:float 2.8s ease-in-out infinite alternate}.hot .word:nth-child(2n){animation-delay:-1s}.deep .word{color:#a1a697;border-color:#41463b;filter:saturate(.5)}@keyframes float{to{transform:translateY(-7px) rotate(-1deg)}}
+#s5{background:#f0eee7;color:#171817}#s5 .kicker{color:#76766f}.final-center{margin:auto;text-align:center;width:min(900px,100%);padding:50px 0}.final-center h2{font-size:clamp(36px,6.5vw,82px);line-height:1.35}.pencil{font-size:48px;margin:20px 0;display:block}.handwrite{display:none;margin:24px auto 0;max-width:480px}.handwrite input{width:100%;padding:14px 8px;border:0;border-bottom:1px solid #777;background:transparent;outline:0;font-size:21px;color:#222;text-align:center}.handwrite .small{color:#777}
+.shock{position:fixed;inset:0;background:var(--acid);z-index:10;pointer-events:none;opacity:0;transition:opacity .12s}.shock.show{opacity:.18}
+@media(max-width:700px){.s2-layout,.paper-wrap{grid-template-columns:1fr;gap:22px}.machinebox{min-height:300px}.split{grid-template-columns:1fr}.word-side{min-height:220px}.paper{min-height:280px}#writingCanvas{height:245px}.footer{align-items:flex-end}.hero{padding:25px 0}}
+
+/* Interactive refinements */
+.phrase-card{margin:26px auto 0;width:min(560px,100%);padding:17px 20px;border:1px solid #45494d;background:#101316;text-align:left}
+.phrase-text{font-size:clamp(20px,3.2vw,29px);line-height:1.8;margin-top:8px}
+.phrase-blank{display:inline-block;min-width:1.35em;text-align:center;color:var(--acid);border-bottom:1px solid var(--acid);margin:0 3px}
+.candidate{cursor:pointer;position:relative;z-index:5;pointer-events:auto;touch-action:manipulation}
+.suggestions[hidden]{display:none}
+.suggestions:not([hidden]){animation:suggestIn .35s ease both}
+@keyframes suggestIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#s4 .split{position:relative}
+.danmaku-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.danmaku-item{position:absolute;left:0;white-space:nowrap;font-weight:700;letter-spacing:.04em;text-shadow:0 2px 18px #000b;opacity:0;animation:danmakuFly var(--duration,4s) linear var(--delay,0s) both}
+@keyframes danmakuFly{0%{opacity:0;transform:translateX(105vw) scale(.65) rotate(-5deg)}8%{opacity:.95}85%{opacity:.9}100%{opacity:0;transform:translateX(-120%) scale(1.12) rotate(4deg)}}
+.final-paper{height:150px;background:#faf9f3;border:1px solid #d4d0c5;box-shadow:0 8px 25px #0001;position:relative}
+#finalCanvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#s5 .handwrite{width:min(480px,100%)}
+#s5 .handwrite .small{color:#777}
+
+/* 恢复原来的文案分行方式；中文按正常段落换行，避免标点落在行首 */
+.screen h1, .screen h2, .screen p, .screen .small, .screen .feedback,
+.screen .readout, .screen .word-side h3, .screen .suggestion,
+.screen .phrase-text, .screen .pinyin {
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  line-break: strict;
+}
+
+/* 手机端适配：每屏完整置于一屏内，避免页面滚动；保留原有文案分行 */
+@media (max-width:700px){
+  .screen{height:100dvh;min-height:0;overflow:hidden;padding:14px 18px 12px;}
+  .kicker{font-size:8px;letter-spacing:.07em;gap:6px;flex-shrink:0}
+  .progress{gap:4px}.progress i{width:14px}
+  .footer{padding-top:8px;gap:8px;flex-shrink:0;font-size:10px}
+  .footer .small{font-size:9px;line-height:1.35}
+  button.ghost,button.primary{padding:9px 13px;font-size:12px;white-space:nowrap}
+
+  /* 第一屏 */
+  .hero{width:100%;padding:8px 0;margin:auto}
+  .hero h1{font-size:clamp(34px,9vw,48px);line-height:1.12;margin:12px 0}
+  .hero>.small{font-size:9px}
+  .hero .sub{font-size:12px;line-height:1.55;margin-bottom:8px}
+  .typebox{margin:12px auto 0;padding:8px 5px;gap:8px}
+  .typebox input{font-size:18px;min-width:0}
+  .typebox input::placeholder{font-size:12px}
+  .phrase-card{margin:12px auto 0;padding:10px 13px}
+  .phrase-card .small{font-size:9px}
+  .phrase-text{font-size:21px;line-height:1.5}
+  .candidates{height:42px;margin:5px auto;gap:8px}
+  .candidate{padding:7px 19px;font-size:16px}
+  .feedback{font-size:11px;line-height:1.4;min-height:20px;margin:4px 0}
+  .hero>p.small{font-size:9px;line-height:1.45;margin:8px 0 0}
+
+  /* 第二屏 */
+  .s2-layout{display:flex;flex-direction:column;justify-content:center;gap:12px;width:100%;min-height:0;flex:1;margin:0}
+  .s2-layout>div:first-child .small{font-size:9px}
+  .s2-layout h2{font-size:clamp(28px,7vw,38px);line-height:1.15;margin:8px 0}
+  .s2-layout .sub{font-size:11px;line-height:1.5;margin-bottom:4px}
+  .readout{font-size:8px;margin:8px 0}
+  .machinebox{width:100%;min-height:0;padding:12px;overflow:hidden}
+  .machinebox>.small{font-size:9px}
+  .machine-input{padding:6px 0 9px}
+  .machine-input input{font-size:16px}
+  .suggestions{gap:5px;margin-top:9px}
+  .suggestion{padding:7px 9px;font-size:11px;line-height:1.3}
+  .machinebox .feedback{font-size:10px;line-height:1.35;margin-top:8px!important}
+
+  /* 第三屏 */
+  .paper-wrap{display:flex;flex-direction:column;justify-content:center;gap:10px;width:100%;min-height:0;flex:1;margin:0}
+  .paper-wrap>div:first-child{width:100%}
+  .paper-wrap .small{font-size:9px}
+  .paper-wrap h2{font-size:clamp(27px,7vw,37px);line-height:1.15;margin:7px 0}
+  .pinyin{font-size:24px;line-height:1.25;margin:8px 0}
+  .paper-wrap .sub{font-size:11px;line-height:1.45;margin-bottom:5px}
+  .paper-wrap .feedback{font-size:10px;min-height:16px}
+  #clearPaper{margin-top:5px!important;padding:6px 10px}
+  .paper{width:100%;min-height:0;height:clamp(105px,23vh,165px);padding:7px}
+  #writingCanvas{height:100%;min-height:0}
+
+  /* 第四屏：手机上两栏并排，避免纵向内容超出屏幕 */
+  #s4>div:nth-of-type(2){margin:12px 0 0!important;flex-shrink:0}
+  #s4>div:nth-of-type(2) h2{font-size:clamp(27px,7vw,37px);line-height:1.15;margin:7px 0}
+  #s4>div:nth-of-type(2) .sub{font-size:11px;line-height:1.4;margin-bottom:0}
+  .split{grid-template-columns:1fr 1fr;gap:1px;min-height:0;flex:1;margin-top:12px;overflow:hidden}
+  .word-side{padding:10px 8px;min-height:0;overflow:hidden}
+  .word-side h3{font-size:8px;letter-spacing:0;margin-bottom:10px;line-height:1.4}
+  .word-cloud{gap:6px}
+  .word{font-size:clamp(12px,3.5vw,17px);padding:5px 6px;overflow-wrap:anywhere}
+
+  /* 第五屏 */
+  .final-center{width:100%;padding:12px 0;margin:auto}
+  .final-center>.small{font-size:9px}
+  .pencil{font-size:34px;margin:8px 0}
+  .final-center h2{font-size:clamp(30px,8vw,43px);line-height:1.2;margin:8px 0}
+  .final-center .sub{font-size:11px;line-height:1.5;margin-bottom:10px}
+  .handwrite{margin:12px auto 0}
+  .final-paper{height:clamp(90px,18vh,130px)}
+  #s5 .handwrite .small{font-size:9px}
+}
+
+/* 较矮手机屏幕进一步压缩留白，仍保持原文案和标题分行 */
+@media (max-width:700px) and (max-height:720px){
+  .screen{padding-top:9px;padding-bottom:8px}
+  .hero h1{font-size:32px;margin:8px 0}
+  .hero .sub{font-size:11px;line-height:1.4}
+  .typebox{margin-top:7px}
+  .phrase-card{margin-top:7px;padding:8px 10px}
+  .s2-layout{gap:7px}
+  .machinebox{padding:9px}
+  .suggestion{padding:5px 8px;font-size:10px}
+  .paper{height:19vh}
+  #s4>div:nth-of-type(2){margin-top:7px!important}
+  .split{margin-top:8px}
+  .word-side{padding:7px 6px}
+  .final-center{padding:6px 0}
+}
+
+/* iPhone 16 基准适配：393 × 852 CSS px；使用动态视口并计入安全区域 */
+@media screen and (max-width: 430px) and (min-height: 780px) and (max-height: 900px) {
+  html, body { width:100%; height:100%; }
+  .screen {
+    width:100%; height:100dvh; min-height:0; max-height:100dvh;
+    padding-top: max(12px, env(safe-area-inset-top));
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+    overflow:hidden;
+  }
+  .screen.active { min-height:0; }
+  .footer { flex-shrink:0; }
+  .hero, .s2-layout, .paper-wrap, .final-center { min-height:0; }
+  #s2 .machinebox { max-height:42dvh; }
+  #s2 .suggestions { max-height:24dvh; overflow:auto; }
+  #s3 .paper { flex-shrink:0; }
+  #s4 .split { min-height:0; }
+  #s5 .final-center { max-height:calc(100dvh - 82px); overflow:hidden; }
+}
+
+/* iPhone 16：真正按单屏布局，不把内容藏进可滚动容器 */
+@media screen and (max-width:430px) and (min-height:780px) and (max-height:900px){
+  html,body{width:100%;height:100%;overflow:hidden}
+  .screen{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;min-height:0;max-height:none;overflow:hidden;display:none;flex-direction:column;padding: max(10px,env(safe-area-inset-top)) 16px max(8px,env(safe-area-inset-bottom));}
+  .screen.active{display:flex;min-height:0}
+  .kicker{flex:0 0 auto;font-size:8px;line-height:1.2}
+  .footer{flex:0 0 auto;margin-top:auto;padding-top:5px;min-height:30px}
+  .footer .small{font-size:8px;line-height:1.2}
+
+  #s1 .hero{flex:1 1 auto;min-height:0;width:100%;padding:4px 0;margin:0 auto;display:flex;flex-direction:column;justify-content:center}
+  #s1 .hero h1{font-size:clamp(30px,8vw,38px);line-height:1.08;margin:8px 0}
+  #s1 .hero .sub{font-size:11px;line-height:1.4;margin:0 0 4px}
+  #s1 .typebox{flex:0 0 auto;margin:7px auto 0;padding:6px 4px}
+  #s1 .typebox input{font-size:17px}
+  #s1 .typebox input::placeholder{font-size:11px}
+  #s1 .phrase-card{flex:0 0 auto;margin:8px auto 0;padding:8px 11px}
+  #s1 .phrase-text{font-size:19px;line-height:1.35}
+  #s1 .candidates{flex:0 0 auto;height:38px;margin:3px auto}
+  #s1 .candidate{padding:6px 18px}
+  #s1 .feedback{min-height:16px;margin:2px 0;font-size:10px;line-height:1.3}
+  #s1 .hero>p.small{font-size:8px;line-height:1.3;margin:4px 0 0}
+
+  #s2 .s2-layout{flex:1 1 auto;min-height:0;width:100%;margin:0;display:flex;flex-direction:column;justify-content:center;gap:7px}
+  #s2 .s2-layout>div:first-child .small{font-size:8px}
+  #s2 .s2-layout h2{font-size:30px;line-height:1.1;margin:5px 0}
+  #s2 .s2-layout .sub{font-size:10px;line-height:1.35;margin:0}
+  #s2 .readout{font-size:8px;margin:5px 0}
+  #s2 .machinebox{flex:0 0 auto;width:100%;min-height:0;max-height:none;padding:9px 10px;overflow:visible}
+  #s2 .machinebox>.small{font-size:8px}
+  #s2 .machine-input{padding:4px 0 6px}
+  #s2 .machine-input input{font-size:15px}
+  #s2 .suggestions{display:grid;grid-template-columns:1fr;gap:3px;margin-top:6px;max-height:none;overflow:visible}
+  #s2 .suggestion{padding:5px 7px;font-size:10px;line-height:1.2;min-height:0}
+  #s2 .machinebox .feedback{font-size:9px;line-height:1.25;margin:5px 0 0!important;min-height:12px}
+
+  #s3 .paper-wrap{flex:1 1 auto;min-height:0;width:100%;margin:0;display:flex;flex-direction:column;justify-content:center;gap:6px}
+  #s3 .paper-wrap>div:first-child{width:100%;flex:0 0 auto}
+  #s3 .paper-wrap .small{font-size:8px}
+  #s3 .paper-wrap h2{font-size:28px;line-height:1.1;margin:5px 0}
+  #s3 .pinyin{font-size:21px;line-height:1.15;margin:5px 0}
+  #s3 .paper-wrap .sub{font-size:10px;line-height:1.3;margin:0 0 3px}
+  #s3 .paper-wrap .feedback{font-size:9px;line-height:1.2;min-height:12px;margin:2px 0}
+  #s3 #clearPaper{margin-top:3px!important;padding:5px 9px}
+  #s3 .paper{flex:0 0 auto;width:100%;height:clamp(100px,19dvh,150px);min-height:0;padding:5px}
+  #s3 #writingCanvas{width:100%;height:100%;min-height:0}
+
+  #s4>div:nth-of-type(2){flex:0 0 auto;margin:7px 0 0!important}
+  #s4>div:nth-of-type(2) .small{font-size:8px}
+  #s4>div:nth-of-type(2) h2{font-size:28px;line-height:1.1;margin:5px 0}
+  #s4>div:nth-of-type(2) .sub{font-size:10px;line-height:1.3;margin:0}
+  #s4 .split{flex:1 1 0;min-height:0;margin-top:7px;grid-template-columns:1fr 1fr;overflow:hidden}
+  #s4 .word-side{min-width:0;min-height:0;padding:8px 6px;overflow:hidden}
+  #s4 .word-side h3{font-size:7px;line-height:1.25;letter-spacing:0;margin:0 0 6px}
+  #s4 .word-cloud{gap:4px;align-content:flex-start}
+  #s4 .word{font-size:clamp(11px,3.1vw,14px);line-height:1.2;padding:4px 5px;overflow-wrap:anywhere}
+
+  #s5 .final-center{flex:1 1 auto;min-height:0;max-height:none;width:100%;margin:0;padding:8px 0;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden}
+  #s5 .final-center>.small{font-size:8px}
+  #s5 .pencil{font-size:30px;margin:5px 0}
+  #s5 .final-center h2{font-size:clamp(29px,7.5vw,36px);line-height:1.12;margin:5px 0}
+  #s5 .final-center .sub{font-size:10px;line-height:1.3;margin:0 0 7px}
+  #s5 .handwrite{flex:0 0 auto;width:100%;margin:7px auto 0}
+  #s5 .handwrite .small{font-size:8px;margin:0 0 4px}
+  #s5 .final-paper{height:clamp(75px,13dvh,110px)}
+  #s5 .handwrite button{margin-top:5px!important;padding:5px 9px}
+  #s5 #handFeedback{font-size:8px;line-height:1.2;margin:4px 0 0}
+}
+
+
+/* 新增叙事连接件：不覆盖原五屏样式 */
+.extra-screen{position:fixed;inset:0;z-index:30;background:#090a0c;color:#f2f0eb;display:none;flex-direction:column;padding: max(18px,env(safe-area-inset-top)) 22px max(16px,env(safe-area-inset-bottom));overflow:auto}
+.extra-screen.active{display:flex}.extra-inner{width:min(680px,100%);margin:auto}.extra-screen h2{font-size:clamp(30px,7vw,54px);line-height:1.2}.extra-screen p{line-height:1.8}.extra-screen input{width:100%;background:#101316;border:1px solid #45494d;color:var(--acid);padding:14px;font-size:20px;margin:16px 0}.candidate-row{display:flex;gap:8px;justify-content:center;margin:12px 0}.candidate-row button{min-width:56px}.extra-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.ledger-fab{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;border:1px solid #d8ff58;background:#111;color:#d8ff58;border-radius:24px;padding:9px 12px;font-size:12px}.ledger-panel{position:fixed;z-index:70;right:10px;bottom:60px;width:min(320px,calc(100vw - 20px));background:#111518;border:1px solid #d8ff58;color:#eee;padding:16px;display:none;box-shadow:0 12px 40px #0009}.ledger-panel.open{display:block}.ledger-panel li{margin:8px 0;line-height:1.5}.bridge-note{font-size:12px;color:#d8ff58;letter-spacing:.08em}.receipt{font-family:ui-monospace,monospace;border:1px solid #aaa;padding:16px;background:#f8f6ef;color:#222;line-height:2;margin:16px 0}.report-line{display:flex;justify-content:space-between;border-bottom:1px solid #444;padding:8px 0;gap:10px}.redemption button{display:block;width:100%;text-align:left;margin:7px 0;padding:10px;border:1px solid #aaa;background:transparent;color:#222}
+@media(max-width:430px){.extra-screen{padding: max(14px,env(safe-area-inset-top)) 18px max(12px,env(safe-area-inset-bottom))}.extra-screen p{font-size:13px}.ledger-fab{font-size:10px;padding:7px 9px}}
+
+</style>
+</head>
+<body>
+
+<div class="shock" id="shock"></div>
+
+
+
+
+<section class="screen active" id="s1">
+  <div class="kicker">
+    <span>互动叙事 / INPUT & THINKING</span>
+    <span class="progress"><i class="on"></i><i></i><i></i><i></i><i></i></span>
+  </div>
+
+  <div class="hero">
+    <div class="mono small">01 — THE FIRST COMPROMISE</div>
+    <h1>你输入的<br>是你想要的字吗<span class="cursor"></span></h1>
+    <p class="sub">从一个最普通的拼音开始。<br>试着输入 <span class="acid mono">de</span>，看看谁替你做了决定。</p>
+
+    <div class="typebox">
+      <span>INPUT_</span>
+      <input id="deInput" autocomplete="off" maxlength="8" placeholder="输入 de，或直接输入汉字">
+    </div>
+
+    <div class="phrase-card" id="deQuestion">
+      <div class="mono small">FILL IN THE BLANK / 补上被省略的字</div>
+      <div class="phrase-text" id="dePhrase">
+        <span class="phrase-before">温暖</span><span class="phrase-blank">____</span><span class="phrase-after">阳光</span>
+      </div>
+    </div>
+
+    <div class="candidates" id="deCandidates">
+      <button class="candidate" type="button" data-word="的">的</button>
+      <button class="candidate" type="button" data-word="地">地</button>
+      <button class="candidate" type="button" data-word="得">得</button>
+    </div>
+
+    <div class="feedback" id="deFeedback">请选择空格中应该填入的字。</div>
+    <p class="small" style="margin-top:25px">「的 / 地 / 得」被拿掉了。请根据短语语义，亲自补上正确的字。</p>
+  </div>
+
+  <div class="footer">
+    <span class="small">01 / 05</span>
+    <button class="ghost" id="to2" type="button" disabled>继续 →</button>
+  </div>
+</section>
+
+<section class="screen" id="s2">
+  <div class="kicker">
+    <span>02 — THE SENTENCE FACTORY</span>
+    <span class="progress"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+  </div>
+
+  <div class="s2-layout">
+    <div>
+      <div class="mono small">WHO FINISHES YOUR THOUGHT?</div>
+      <h2>是谁替你<br>写完了这句话？</h2>
+      <p class="sub">你只输入了一个时间状语。<br>机器却已经替你准备好了情绪、语气和结尾。</p>
+      <div class="readout">SYSTEM IS READING YOUR INTENTION</div>
+    </div>
+
+    <div class="machinebox">
+      <div class="mono small">COMPOSITION ENGINE / ACTIVE</div>
+      <div class="machine-input">
+        <span class="mono acid">›</span>
+        <input id="todayInput" placeholder="先输入 今天" autocomplete="off">
+      </div>
+
+      <div class="suggestions" id="suggestions" hidden>
+        <button type="button" class="suggestion">今天也要开心鸭。</button>
+        <button type="button" class="suggestion">今天又是 emo 的一天。</button>
+        <button type="button" class="suggestion">今天的风也温柔，适合想念。</button>
+        <button type="button" class="suggestion">今天不想努力，只想发呆。</button>
+        <button type="button" class="suggestion">今天也是普通却闪闪发光的一天。</button>
+      </div>
+
+      <p class="feedback" id="todayFeedback" style="margin:16px 0 0">等待你输入「今天」……</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="small">输入「今天」，再从自动弹出的续写中选择。</span>
+    <button class="ghost" id="to3" disabled>继续 →</button>
+  </div>
+</section>
+
+<section class="screen" id="s3">
+  <div class="kicker">
+    <span>03 — THE SHAPE THAT DISAPPEARS</span>
+    <span class="progress"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>
+  </div>
+
+  <div class="paper-wrap">
+    <div>
+      <div class="mono small">WHEN SOUND REMAINS, FORM FADES</div>
+      <h2>当文字只剩下声音，<br>你还记得怎么写吗？</h2>
+      <div class="pinyin" id="pinyinPrompt">gōng chóu<br>jiāo cuò</div>
+      <p class="sub" id="writePrompt">请根据左侧拼音，在右侧纸面上写出对应汉字。<br>按住鼠标或手指拖动书写。</p>
+      <div class="feedback" id="writeFeedback" style="color:#68665f">纸面还在，笔画呢？</div>
+      <button class="ghost" id="clearPaper" style="color:#333;border-color:#aaa;margin-top:15px">擦掉重写</button>
+    </div>
+
+    <div class="paper" id="paper">
+      <canvas id="writingCanvas"></canvas>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="small" style="color:#777">03 / 05 · 在纸上留下你的笔迹</span>
+    <button class="ghost" id="to4" disabled style="color:#222">继续 →</button>
+  </div>
+</section>
+
+<section class="screen" id="s4">
+  <div class="kicker">
+    <span>04 — THE SHRINKING VOCABULARY</span>
+    <span class="progress"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
+  </div>
+
+  <div style="margin:30px 0 0">
+    <div class="mono small">THE BOUNDARY OF WORDS</div>
+    <h2>你的手指在退化，<br>实则是思维的让步。</h2>
+    <p class="sub">滚动页面，看看两种词汇如何争夺你的注意力。</p>
+  </div>
+
+  <div class="split">
+    <div class="word-side hot">
+      <h3>01 / 高频推荐 · 快速 · 熟悉</h3>
+      <div class="word-cloud" id="hotWords">
+        <span class="word">YYDS</span>
+        <span class="word">绝绝子</span>
+        <span class="word">破防了</span>
+        <span class="word">狠狠爱了</span>
+        <span class="word">尊嘟假嘟</span>
+        <span class="word">笑不活了</span>
+        <span class="word">狠狠共情</span>
+        <span class="word">栓Q</span>
+      </div>
+    </div>
+
+    <div class="word-side deep">
+      <h3>02 / 低频词汇 · 缓慢 · 陌生</h3>
+      <div class="word-cloud" id="deepWords">
+        <span class="word">茕茕孑立</span>
+        <span class="word">踟蹰</span>
+        <span class="word">觥筹交错</span>
+        <span class="word">怅然若失</span>
+        <span class="word">缱绻</span>
+        <span class="word">踽踽独行</span>
+        <span class="word">悱恻</span>
+        <span class="word">蕴藉</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="small">词库的边界，就是思想的边界。</span>
+    <button class="ghost" id="to5">继续 →</button>
+  </div>
+</section>
+
+<section class="screen" id="s5">
+  <div class="kicker">
+    <span>05 — BACK TO THE TIP OF THE PEN</span>
+    <span class="progress"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+  </div>
+
+  <div class="final-center">
+    <div class="mono small">A SMALL ACT OF RESISTANCE</div>
+    <span class="pencil">✎</span>
+    <h2>我们越来越快，<br>但离笔尖越来越远。</h2>
+    <p class="sub" style="color:#777">重新开始之前，请先把一个字写出来。</p>
+    <button class="primary" id="restart">重新开始</button>
+
+    <div class="handwrite" id="handwrite">
+      <p class="mono small">PLEASE WRITE BY HAND</p>
+      <div class="final-paper">
+        <canvas id="finalCanvas"></canvas>
+      </div>
+      <button class="ghost" id="clearFinal" style="color:#222;border-color:#aaa;margin-top:10px">擦除重写</button>
+      <p class="small" id="handFeedback">请在纸面上亲手写下一个字。</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="small" style="color:#777">END / 你的表达，不必总是自动完成。</span>
+    <button class="ghost" id="backTop" style="color:#222;border-color:#aaa">回到开头 ↑</button>
+  </div>
+</section>
+
+<button class="ledger-fab" id="ledgerFab">↺ 回声账本</button>
+<div class="ledger-panel" id="ledgerPanel"><b>回声账本 / ECHO LEDGER</b><ol id="ledgerItems"><li>还没有记录。</li></ol><button class="ghost" id="closeLedger">合上</button></div>
+<section class="extra-screen" id="bridgeScreen"><div class="extra-inner" id="bridgeContent"></div></section>
+<section class="extra-screen" id="reportScreen"><div class="extra-inner"><div class="mono small">LANGUAGE CHECK / 语言体检报告</div><h2>检测结果</h2><div class="report-line"><span>手写失败率</span><b>100%</b></div><div class="report-line"><span>代写接受率</span><b>80%</b></div><div class="report-line"><span>主动选字</span><b>1 次</b></div><div class="report-line"><span>常用词汇半径</span><b>327 → 19</b></div><p style="margin-top:20px">结论：语言功能正常，表达功能下降。</p><button class="ghost" id="printReport">打印报告</button><div id="printSlip" class="receipt" hidden>de</div><button class="primary" id="reportContinue">继续 →</button></div></section>
+
+<script>
+window.addEventListener('error', function(event) {
+  const feedback = document.getElementById('deFeedback');
+  if (feedback) feedback.textContent = '页面脚本加载遇到问题，请刷新页面后重试。';
+});
+
+const screens=[...document.querySelectorAll('.screen')];
+
+function go(n){
+  screens.forEach((s,i)=>s.classList.toggle('active',i===n));
+  if(n===2){requestAnimationFrame(()=>{resizeCanvas();});}
+  if(n===3){startDanmaku();}
+  if(n===4 && document.getElementById('handwrite').style.display==='block'){
+    requestAnimationFrame(resizeFinalCanvas);
+  }
+}
+
+const shock=document.getElementById('shock');
+
+/* 第一屏：随机题目和作答 */
+const deInput=document.getElementById('deInput');
+const deFeedback=document.getElementById('deFeedback');
+const to2=document.getElementById('to2');
+const dePhrase=document.getElementById('dePhrase');
+const deCandidates=document.getElementById('deCandidates');
+
+const deQuestions=[
+  {before:'温暖',after:'阳光',answer:'的',why:'「温暖」修饰名词「阳光」，所以用「的」。'},
+  {before:'桌子上',after:'书',answer:'的',why:'这里表示「桌子上」的书，说明书的位置或所属关系，所以用「的」。'},
+  {before:'盛开',after:'花朵',answer:'的',why:'「盛开」在这里修饰名词「花朵」，所以用「的」。'},
+  {before:'认真',after:'眼神',answer:'的',why:'「认真」修饰名词「眼神」，所以用「的」。'},
+  {before:'属于我',after:'礼物',answer:'的',why:'「属于我」修饰名词「礼物」，所以用「的」。'},
+  {before:'轻轻',after:'推开门',answer:'地',why:'「轻轻」修饰动作「推开门」，所以用「地」。'},
+  {before:'认真',after:'听讲',answer:'地',why:'「认真」修饰动作「听讲」，所以用「地」。'},
+  {before:'悄悄',after:'离开',answer:'地',why:'「悄悄」修饰动作「离开」，所以用「地」。'},
+  {before:'快速',after:'回答问题',answer:'地',why:'「快速」修饰动作「回答问题」，所以用「地」。'},
+  {before:'开心',after:'唱起歌来',answer:'地',why:'「开心」修饰动作「唱起歌来」，所以用「地」。'},
+  {before:'笑',after:'很开心',answer:'得',why:'「很开心」补充说明笑的状态，放在动词「笑」后面，所以用「得」。'},
+  {before:'跑',after:'满头大汗',answer:'得',why:'「满头大汗」补充说明跑的结果，所以用「得」。'},
+  {before:'睡',after:'很香',answer:'得',why:'「很香」补充说明睡的状态，所以用「得」。'},
+  {before:'说',after:'清清楚楚',answer:'得',why:'「清清楚楚」补充说明说的情况，所以用「得」。'},
+  {before:'累',after:'直不起腰',answer:'得',why:'「直不起腰」补充说明累的程度或结果，所以用「得」。'}
+];
+
+let currentDe=null;
+let lastDeQuestionIndex=-1;
+let deSolved=false;
+
+function renderDeQuestion(){
+  let nextIndex=Math.floor(Math.random()*deQuestions.length);
+  if(deQuestions.length>1){
+    while(nextIndex===lastDeQuestionIndex){
+      nextIndex=Math.floor(Math.random()*deQuestions.length);
+    }
+  }
+
+  lastDeQuestionIndex=nextIndex;
+  currentDe=deQuestions[nextIndex];
+
+  dePhrase.innerHTML='<span class="phrase-before"></span><span class="phrase-blank">____</span><span class="phrase-after"></span>';
+  dePhrase.querySelector('.phrase-before').textContent=currentDe.before;
+  dePhrase.querySelector('.phrase-after').textContent=currentDe.after;
+}
+
+renderDeQuestion();
+
+function judgeDe(value){
+  value=(value||'').trim();
+
+  if(!['的','地','得'].includes(value)){
+    const match=value.match(/[的地得]/);
+    if(!match){
+      deFeedback.textContent='请点击「的 / 地 / 得」，或在输入框中输入其中一个汉字。';
+      return;
+    }
+    value=match[0];
+  }
+
+  const blank=dePhrase.querySelector('.phrase-blank');
+
+  document.querySelectorAll('#deCandidates .candidate').forEach(btn=>{
+    btn.classList.toggle('selected',btn.dataset.word===value);
+  });
+
+  if(value===currentDe.answer){
+    deSolved=true;
+    if(blank)blank.textContent=value;
+    deFeedback.textContent='✓ 回答正确！'+currentDe.why+' 现在可以点击「继续」进入下一屏。';
+    to2.disabled=false;
+    to2.textContent='继续 →';
+    shock.classList.add('show');
+    window.setTimeout(()=>shock.classList.remove('show'),180);
+  }else{
+    deSolved=false;
+    if(blank)blank.textContent='____';
+    to2.disabled=true;
+    deFeedback.textContent='✕ 还不正确，再试一次。提示：'+
+      (value==='的'?'「的」通常连接修饰语和名词。':
+       value==='地'?'「地」通常放在动作前，修饰动作。':
+       '「得」通常放在动作后，补充说明程度或结果。');
+  }
+}
+
+window.answerDe=function(value){
+  try{judgeDe(value);}
+  catch(err){
+    deFeedback.textContent='交互发生错误：'+(err&&err.message?err.message:'请刷新页面重试');
+  }
+};
+
+[...deCandidates.querySelectorAll('button[data-word]')].forEach(btn=>{
+  btn.type='button';
+
+  btn.addEventListener('click',event=>{
+    event.preventDefault();
+    judgeDe(btn.dataset.word);
+  });
+
+  btn.addEventListener('touchend',event=>{
+    event.preventDefault();
+    judgeDe(btn.dataset.word);
+  },{passive:false});
+});
+
+deInput.addEventListener('input',()=>{
+  const value=deInput.value.trim();
+
+  if(['的','地','得'].includes(value)){
+    judgeDe(value);
+  }else if(value.toLowerCase()==='de'){
+    deFeedback.textContent='拼音 de 对应多个汉字，请点击下方「的 / 地 / 得」作出判断。';
+  }else if(value.length){
+    judgeDe(value);
+  }
+});
+
+deInput.addEventListener('keydown',event=>{
+  if(event.key==='Enter'){
+    event.preventDefault();
+    judgeDe(deInput.value);
+  }
+});
+
+window.continueToScreen2=function(){
+  if(deSolved)go(1);
+};
+
+to2.addEventListener('click',event=>{
+  event.preventDefault();
+
+  if(!deSolved){
+    deFeedback.textContent='请先点击正确的字（的 / 地 / 得），答对后即可继续。';
+    return;
+  }
+
+  go(1);
+});
+
+to2.addEventListener('touchend',event=>{
+  event.preventDefault();
+
+  if(deSolved)go(1);
+  else deFeedback.textContent='请先点击正确的字（的 / 地 / 得），答对后即可继续。';
+},{passive:false});
+
+/* 第二屏：输入今天后显示续写建议 */
+const todayInput=document.getElementById('todayInput');
+const todayFeedback=document.getElementById('todayFeedback');
+const to3=document.getElementById('to3');
+const suggestions=[...document.querySelectorAll('.suggestion')];
+const suggestionsBox=document.getElementById('suggestions');
+
+todayInput.addEventListener('input',()=>{
+  const entered=todayInput.value.includes('今天');
+  suggestionsBox.hidden=!entered;
+
+  if(entered){
+    todayFeedback.textContent='识别到输入「今天」。系统已经替你准备好几种续写……';
+    suggestions.forEach(b=>{
+      b.classList.remove('locked');
+      b.style.borderColor='';
+    });
+  }else{
+    todayFeedback.textContent='先输入「今天」，看看系统会替你联想到什么。';
+    to3.disabled=true;
+  }
+});
+
+suggestions.forEach(b=>b.addEventListener('click',()=>{
+  if(!todayInput.value.includes('今天')){
+    todayFeedback.textContent='请先输入「今天」。';
+    return;
+  }
+
+  todayFeedback.textContent='你选择了：「'+b.textContent+'」这句话也可以由你自己完成。';
+
+  suggestions.forEach(x=>{
+    x.classList.toggle('locked',x!==b);
+    x.style.borderColor=x===b?'var(--acid)':'';
+  });
+
+  to3.disabled=false;
+}));
+
+to3.onclick=()=>go(2);
+
+/* 第三屏：手写画布 */
+const canvas=document.getElementById('writingCanvas');
+const ctx=canvas.getContext('2d');
+const paper=document.getElementById('paper');
+const writeFeedback=document.getElementById('writeFeedback');
+const to4=document.getElementById('to4');
+
+let drawing=false;
+let strokes=0;
+let pointsInStroke=0;
+let currentWord=null;
+
+const trickyWords=[
+  {pinyin:'gōng chóu<br>jiāo cuò',word:'觥筹交错'},
+  {pinyin:'àn bù<br>jiù bān',word:'按部就班'},
+  {pinyin:'cuò zōng<br>fù zá',word:'错综复杂'},
+  {pinyin:'mò xū<br>yǒu',word:'莫须有'},
+  {pinyin:'lín láng<br>mǎn mù',word:'琳琅满目'},
+  {pinyin:'chuí xián<br>yù dī',word:'垂涎欲滴'},
+  {pinyin:'zhuó zhuàng<br>chéng zhǎng',word:'茁壮成长'},
+  {pinyin:'yùn niàng',word:'酝酿'}
+];
+
+function nextTrickyWord(){
+  const pool=trickyWords.filter(x=>x!==currentWord);
+  currentWord=pool[Math.floor(Math.random()*pool.length)];
+
+  document.getElementById('pinyinPrompt').innerHTML=currentWord.pinyin;
+  document.getElementById('writePrompt').innerHTML='请根据左侧拼音，在右侧纸面上写出对应汉字。<br>按住鼠标或手指拖动书写。';
+}
+
+function resizeCanvas(){
+  const r=canvas.getBoundingClientRect();
+  if(!r.width||!r.height)return;
+
+  const d=window.devicePixelRatio||1;
+  const old=document.createElement('canvas');
+
+  old.width=canvas.width;
+  old.height=canvas.height;
+
+  if(old.width&&old.height){
+    old.getContext('2d').drawImage(canvas,0,0);
+  }
+
+  canvas.width=Math.round(r.width*d);
+  canvas.height=Math.round(r.height*d);
+
+  ctx.setTransform(d,0,0,d,0,0);
+  ctx.lineWidth=3;
+  ctx.lineCap='round';
+  ctx.lineJoin='round';
+  ctx.strokeStyle='#25251f';
+
+  if(old.width&&old.height){
+    ctx.drawImage(old,0,0,old.width,old.height,0,0,r.width,r.height);
+  }
+}
+
+function point(e){
+  const r=canvas.getBoundingClientRect();
+  return{x:e.clientX-r.left,y:e.clientY-r.top};
+}
+
+canvas.addEventListener('pointerdown',e=>{
+  e.preventDefault();
+  drawing=true;
+  pointsInStroke=0;
+
+  try{canvas.setPointerCapture(e.pointerId);}catch(_){}
+
+  const p=point(e);
+  ctx.beginPath();
+  ctx.moveTo(p.x,p.y);
+  ctx.lineTo(p.x+0.5,p.y+0.5);
+  ctx.stroke();
+
+  pointsInStroke++;
+  writeFeedback.textContent='笔迹已经留在纸上。你正在重新找回这个字的形状。';
+  to4.disabled=false;
+});
+
+canvas.addEventListener('pointermove',e=>{
+  if(!drawing)return;
+  e.preventDefault();
+
+  const p=point(e);
+  ctx.lineTo(p.x,p.y);
+  ctx.stroke();
+
+  pointsInStroke++;
+
+  if(pointsInStroke>1){
+    writeFeedback.textContent='笔迹已经留在纸上。你正在重新找回这个字的形状。';
+    to4.disabled=false;
+  }
+});
+
+function endStroke(){
+  if(drawing){
+    drawing=false;
+    strokes++;
+  }
+}
+
+canvas.addEventListener('pointerup',endStroke);
+canvas.addEventListener('pointercancel',endStroke);
+
+document.getElementById('clearPaper').onclick=()=>{
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  strokes=0;
+  drawing=false;
+
+  paper.classList.remove('fading');
+  writeFeedback.textContent='纸面还在，试着把拼音对应的字写出来。';
+  to4.disabled=true;
+
+  nextTrickyWord();
+};
+
+window.addEventListener('resize',resizeCanvas);
+
+if('ResizeObserver' in window){
+  const canvasObserver=new ResizeObserver(()=>resizeCanvas());
+  canvasObserver.observe(canvas);
+}else{
+  window.addEventListener('orientationchange',()=>setTimeout(resizeCanvas,250));
+}
+
+nextTrickyWord();
+setTimeout(resizeCanvas,250);
+
+to4.onclick=()=>{
+  paper.classList.add('fading');
+  writeFeedback.textContent='得音忘形。离开屏幕，你还会写字吗？';
+  setTimeout(()=>go(3),450);
+};
+
+/* 第四屏：动态词汇弹幕 */
+let danmakuTimer=null;
+
+function startDanmaku(){
+  const split=document.querySelector('#s4 .split');
+
+  let layer=split.querySelector('.danmaku-layer');
+
+  if(!layer){
+    layer=document.createElement('div');
+    layer.className='danmaku-layer';
+    split.appendChild(layer);
+  }
+
+  layer.innerHTML='';
+
+  const words=[
+    ...document.querySelectorAll('#hotWords .word,#deepWords .word')
+  ].map(x=>x.textContent);
+
+  const palette=['#d8ff58','#f2f0eb','#c7d1bd','#ffcf70'];
+
+  for(let i=0;i<30;i++){
+    const el=document.createElement('span');
+
+    el.className='danmaku-item';
+    el.textContent=words[i%words.length];
+
+    el.style.top=(3+Math.random()*88)+'%';
+    el.style.fontSize=(17+Math.random()*22)+'px';
+    el.style.color=palette[Math.floor(Math.random()*palette.length)];
+
+    el.style.setProperty('--duration',(2.8+Math.random()*3.4)+'s');
+    el.style.setProperty('--delay',(Math.random()*1.8)+'s');
+    el.style.animationDelay=(Math.random()*1.8)+'s';
+
+    layer.appendChild(el);
+  }
+}
+
+document.getElementById('to5').onclick=()=>go(4);
+
+/* 第五屏：手写画布 */
+const restart=document.getElementById('restart');
+const handwrite=document.getElementById('handwrite');
+const finalCanvas=document.getElementById('finalCanvas');
+const finalCtx=finalCanvas.getContext('2d');
+
+let finalDrawing=false;
+
+function resizeFinalCanvas(){
+  const r=finalCanvas.getBoundingClientRect();
+  if(!r.width||!r.height)return;
+
+  const d=window.devicePixelRatio||1;
+
+  finalCanvas.width=Math.round(r.width*d);
+  finalCanvas.height=Math.round(r.height*d);
+
+  finalCtx.setTransform(d,0,0,d,0,0);
+  finalCtx.lineWidth=3;
+  finalCtx.lineCap='round';
+  finalCtx.lineJoin='round';
+  finalCtx.strokeStyle='#222';
+}
+
+function finalPoint(e){
+  const r=finalCanvas.getBoundingClientRect();
+  return{x:e.clientX-r.left,y:e.clientY-r.top};
+}
+
+finalCanvas.addEventListener('pointerdown',e=>{
+  e.preventDefault();
+  finalDrawing=true;
+
+  try{finalCanvas.setPointerCapture(e.pointerId);}catch(_){}
+
+  const p=finalPoint(e);
+  finalCtx.beginPath();
+  finalCtx.moveTo(p.x,p.y);
+  finalCtx.lineTo(p.x+0.5,p.y+0.5);
+  finalCtx.stroke();
+
+  document.getElementById('handFeedback').textContent='笔迹已经落下。表达，从亲自书写开始。';
+});
+
+finalCanvas.addEventListener('pointermove',e=>{
+  if(!finalDrawing)return;
+  e.preventDefault();
+
+  const p=finalPoint(e);
+  finalCtx.lineTo(p.x,p.y);
+  finalCtx.stroke();
+
+  document.getElementById('handFeedback').textContent='笔迹已经落下。表达，从亲自书写开始。';
+});
+
+function endFinal(){
+  finalDrawing=false;
+}
+
+finalCanvas.addEventListener('pointerup',endFinal);
+finalCanvas.addEventListener('pointercancel',endFinal);
+
+restart.onclick=()=>{
+  handwrite.style.display='block';
+
+  document.getElementById('handFeedback').textContent='请在纸面上亲手写下一个字。';
+
+  requestAnimationFrame(resizeFinalCanvas);
+};
+
+document.getElementById('clearFinal').onclick=()=>{
+  finalCtx.clearRect(0,0,finalCanvas.width,finalCanvas.height);
+  document.getElementById('handFeedback').textContent='纸面已经擦干净，请重新写一个字。';
+};
+
+window.addEventListener('resize',resizeFinalCanvas);
+
+/* 返回第一屏时重新抽题 */
+function resetDe(){
+  renderDeQuestion();
+  deSolved=false;
+  deInput.value='';
+  deFeedback.textContent='请选择空格中应该填入的字。';
+  to2.disabled=true;
+  to2.textContent='继续 →';
+
+  document.querySelectorAll('#deCandidates .candidate').forEach(btn=>{
+    btn.classList.remove('selected');
+  });
+}
+
+document.getElementById('backTop').onclick=()=>{
+  go(0);
+  deInput.value='';
+  resetDe();
+};
+
+
+/* 增量连接件：保留原五屏内容与原交互，只在章节之间加入过渡 */
+(function(){
+ const $=id=>document.getElementById(id);
+ const ledger=[]; let chosenDefault='的', selectedDeed=''; let savedSentence='今天也要开心鸭。'; let pendingTarget=null; let bridgeStage=0; let finalNarrativeShown=false;
+ const originalGo=go;
+ const ledgerPanel=$('ledgerPanel');
+ function refreshLedger(){ $('ledgerItems').innerHTML=ledger.length?ledger.map(x=>'<li>'+x+'</li>').join(''):'<li>还没有记录。</li>'; }
+ $('ledgerFab').onclick=()=>{ledgerPanel.classList.toggle('open');refreshLedger()}; $('closeLedger').onclick=()=>ledgerPanel.classList.remove('open');
+ const proCandidates=$('proCandidates');
+ if(proCandidates){proCandidates.querySelectorAll('button').forEach(b=>b.onclick=()=>{chosenDefault=b.dataset.v;proCandidates.querySelectorAll('button').forEach(x=>x.classList.toggle('selected',x===b));const prediction=$('proPrediction');if(prediction)prediction.textContent='已根据 10 亿次输入预测您想选：'+chosenDefault;});}
+ function showBridge(html,target,record){pendingTarget=target;$('bridgeContent').innerHTML=html;$('bridgeScreen').classList.add('active'); if(record&&!ledger.includes(record)){ledger.push(record);refreshLedger();}}
+ function finishBridge(){ $('bridgeScreen').classList.remove('active'); const target=pendingTarget;pendingTarget=null; originalGo(target); if(target===2){$('writePrompt').innerHTML='常用语库先替你递来一句：<br>「'+savedSentence+'」<br>再试着写出拼音对应的汉字。';} }
+ // 让章节跳转先经过对应的短交互
+ go=function(n){
+   if(n===0){$('bridgeScreen').classList.remove('active');$('reportScreen').classList.remove('active');originalGo(0);return;}
+   if(n===1){
+    showBridge('<div class="bridge-note">INTERLUDE 01 / 偏好被记住</div><h2>已记住：您偏好「的」。</h2><p>下次它会先出现。</p><p>请把「的」拖入候选栏。它会缩小，然后被收入偏好记录。</p><div id="dragSource" draggable="true" style="display:inline-block;padding:14px 24px;border:1px solid #d8ff58;color:#d8ff58;font-size:28px">的</div><div id="dropTarget" style="margin:25px 0;padding:25px;border:1px dashed #888;text-align:center">拖到这里，放入候选栏</div><div class="extra-actions"><button class="primary" id="bridgeDone" disabled>进入下一章 →</button></div>',1,'省略一次主动选字');
+    const src=$('dragSource'),drop=$('dropTarget'),done=$('bridgeDone');src.addEventListener('dragstart',e=>e.dataTransfer.setData('text/plain','的'));drop.addEventListener('dragover',e=>e.preventDefault());drop.addEventListener('drop',e=>{e.preventDefault();drop.textContent='的　✓ 已收入偏好';src.style.transform='scale(.45)';src.style.opacity='.25';done.disabled=false;});src.addEventListener('click',()=>{drop.textContent='的　✓ 已收入偏好';src.style.transform='scale(.45)';src.style.opacity='.25';done.disabled=false;});done.onclick=finishBridge;return;
+   }
+   if(n===2){
+    showBridge('<div class="bridge-note">INTERLUDE 02 / 常用语入库</div><h2>这句话已存入常用语。</h2><p>下次写不出时，它会先来救你。</p><div class="receipt" id="savedSentenceView"></div><div class="extra-actions"><button class="primary" id="bridgeDone">进入下一章 →</button></div>',2,'接受一句代写');$('savedSentenceView').textContent=savedSentence;$('bridgeDone').onclick=finishBridge;return;
+   }
+   if(n===3){
+    showBridge('<div class="bridge-note">INTERLUDE 03 / 标准笔顺</div><h2>请描一半「的」。</h2><p>机器将替你把线条纠正成标准字体。</p><canvas id="strokeCanvas" width="280" height="150" style="width:100%;height:150px;background:#f8f6ef;touch-action:none"></canvas><p id="strokeStatus">在纸面上划出几笔。</p><div class="extra-actions"><button class="primary" id="bridgeDone" disabled>继续 →</button></div>',3,'放弃一次手写');
+    const c=$('strokeCanvas'),cx=c.getContext('2d');cx.strokeStyle='#222';cx.lineWidth=5;cx.lineCap='round';let draw=false,count=0; c.onpointerdown=e=>{draw=true;c.setPointerCapture(e.pointerId);cx.beginPath();cx.moveTo(e.offsetX,e.offsetY)};c.onpointermove=e=>{if(!draw)return;cx.lineTo(e.offsetX,e.offsetY);cx.stroke();count++;if(count>5){$('strokeStatus').textContent='笔顺动画播放完毕。您仍未写出它。建议：换一种更简单的表达。';$('bridgeDone').disabled=false;}};c.onpointerup=()=>draw=false;$('bridgeDone').onclick=finishBridge;return;
+   }
+   if(n===4){
+    $('reportScreen').classList.add('active');if(!$('vocabChoice')){const vc=document.createElement('div');vc.id='vocabChoice';vc.innerHTML='<p class="small">请选择一个词：删除它，或把它救回来。</p><button class="ghost" id="deleteWord">删除一个词</button> <button class="ghost" id="saveWord">救回一个词</button>'; $('printReport').before(vc);$('deleteWord').onclick=()=>{ledger.push('删除一个词');refreshLedger();vc.querySelector('p').textContent='已记录：删除一个词。';};$('saveWord').onclick=()=>{ledger.push('救回一个词');refreshLedger();vc.querySelector('p').textContent='已记录：救回一个词。';};} $('printReport').onclick=()=>{$('printSlip').hidden=false;window.print();};$('reportContinue').onclick=()=>{$('reportScreen').classList.remove('active');originalGo(4);prepareEnding();};return;
+   }
+   originalGo(n);
+ };
+ // 记录原章节中用户真实完成的选择
+ const oldJudge=window.answerDe; // 原按钮事件仍调用内部 judgeDe
+ $('deCandidates').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(!b.classList.contains('selected'))return;},true));
+ const oldTo3= $('to3').onclick;
+ $('to3').onclick=()=>{const active=[...document.querySelectorAll('.suggestion')].find(x=>x.style.borderColor);if(active)savedSentence=active.textContent;go(2);};
+ // 第三章第一个推荐展示刚才被代写的句子，但保留原题库
+ const oldNext=nextTrickyWord; let firstPrompt=true;
+ nextTrickyWord=function(){oldNext();if(firstPrompt&&document.getElementById('writePrompt')){ $('writePrompt').innerHTML='常用语库先替你递来一句：<br>「'+savedSentence+'」<br>再试着写出拼音对应的汉字。';firstPrompt=false;}};
+ // 第四屏结束后报告；账本赎回与结尾手写流程
+ function prepareEnding(){
+  const center=document.querySelector('#s5 .final-center');if($('redeemMenu'))return;
+  const box=document.createElement('div');box.id='redeemMenu';box.className='redemption';box.style.cssText='max-width:480px;width:100%;margin:10px auto;color:#222;text-align:left';
+  box.innerHTML='<p class="small">赎回清单 / 从回声账本中选一项，先让它重新出现在纸上。</p><button data-r="那个被省略的「的」">① 那个被省略的「的」</button><button data-r="那句被代写的句子">② 那句被代写的句子</button><button data-r="那个写不出的字">③ 那个写不出的字</button><button data-r="那个被删掉的词">④ 那个被删掉的词</button><p id="redeemTrace" class="small">选择一项，纸上会留下它的残影。</p>';
+  center.insertBefore(box,$('restart'));
+  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{selectedDeed=b.dataset.r;$('redeemTrace').textContent='纸面残影：'+selectedDeed;ledger.push('赎回：'+selectedDeed);refreshLedger();});
+  const hint=document.createElement('p');hint.id='resistanceHint';hint.className='small';hint.style.color='#777';hint.textContent='落笔时，若出现规范提示，请选择保留自己的笔迹。';$('handwrite').appendChild(hint);
+  const originalPointer=finalCanvas.onpointerdown;
+  finalCanvas.addEventListener('pointerdown',()=>{if(finalNarrativeShown)return;finalNarrativeShown=true;setTimeout(()=>{const ask=document.createElement('div');ask.style.cssText='margin-top:8px;padding:10px;border:1px solid #aaa;color:#222;font-size:12px';ask.innerHTML='检测到笔画不规范。是否转为打印体？<br><button id="convertYes" class="ghost" style="color:#222;border-color:#aaa">是</button> <button id="convertNo" class="ghost" style="color:#222;border-color:#aaa">不，保留我的手抖</button><p id="handTremor"></p>';$('handwrite').appendChild(ask);$('convertYes').onclick=()=>{$('handTremor').textContent='已转换为打印体。';};$('convertNo').onclick=()=>{$('handTremor').textContent='不规范。但这是你的。';const after=document.createElement('p');after.className='small';after.style.color='#777';after.textContent='下一次，「de」仍会弹出。候选栏第一项是系统默认，还是你写过的字，取决于刚才那一下。你写了，候选栏第一项短暂变成你写过的字，再被系统默认覆盖。被覆盖，但存在过。';$('handwrite').appendChild(after);};},100);},{once:true});
+ }
+ // 重新开始按原需求仍以手写方式开启，不跳回拼音输入
+ $('restart').onclick=()=>{handwrite.style.display='block';requestAnimationFrame(resizeFinalCanvas);};
+ // 低调角落日志
+ const logs=['今天又懒得选 de 了。','AI 帮我写周报真爽。','提笔忘字。','现在只会说「绝了」。','我买了一只钢笔。'];
+ let li=0;setInterval(()=>{if(li>=logs.length)return;const toast=document.createElement('div');toast.textContent='小林日志 · '+logs[li++];toast.style.cssText='position:fixed;right:10px;top:48px;z-index:55;background:#111b;color:#d8ff58;border:1px solid #555;padding:7px 10px;font-size:10px;opacity:.85;pointer-events:none';document.body.appendChild(toast);setTimeout(()=>toast.remove(),3600);},18000);
+})();
+
+</script>
+</body>
+</html>
