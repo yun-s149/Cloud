@@ -1,0 +1,284 @@
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:#d8d1bd;
+  color:#1d1b17;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  font-size:15px;
+  line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button,input{font-family:inherit}
+button{cursor:pointer;border:0;background:none;color:inherit}
+.Page{
+  width:1120px;
+  margin:0 auto;
+  position:relative;
+  background-color:#f3efe2;
+  background-image:linear-gradient(rgba(70,62,48,.065) 1px,transparent 1px),linear-gradient(90deg,rgba(70,62,48,.065) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+.Wrap{width:1008px;margin:0 auto}
+.Topbar{position:sticky;top:0;z-index:40;background:#f3efe2;border-bottom:1px solid #c9c1ad}
+.TopbarIn{height:72px;display:flex;align-items:center;justify-content:space-between}
+.Brand{display:flex;align-items:baseline;gap:12px}
+.BrandCn{font-family:"Songti SC","STSong","SimSun",serif;font-size:22px;font-weight:700;letter-spacing:.18em;color:#1d1b17}
+.BrandEn{font-family:"Consolas","Courier New",monospace;font-size:11px;letter-spacing:.18em;color:#8a8271}
+.Nav{display:flex;align-items:center;gap:30px}
+.Nav a{font-size:13px;color:#4f493d;letter-spacing:.06em;padding:4px 0;border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
+.Nav a i{font-style:normal;font-family:"Consolas","Courier New",monospace;font-size:10px;color:#9a927f;margin-right:5px;letter-spacing:.05em}
+.Nav a:hover{color:#a63d2b;border-bottom-color:#a63d2b}
+.Nav a:hover i{color:#a63d2b}
+.Hero{position:relative;height:calc(100vh - 72px);min-height:800px;overflow:hidden;border-bottom:1px solid #c9c1ad;scroll-margin-top:72px}
+.FishCanvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1}
+.HeroContent{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:74px;text-align:center;pointer-events:none}
+.HeroKicker{font-family:"Consolas","Courier New",monospace;font-size:12px;letter-spacing:.28em;color:#7a7263;margin-bottom:18px}
+.HeroTitle{font-family:"Songti SC","STSong","SimSun",serif;font-weight:700;font-size:158px;line-height:1.02;letter-spacing:.06em;color:#1d1b17;padding-left:.06em}
+.HeroTitle em{font-style:normal;color:#a63d2b}
+.HeroEn{font-family:"Consolas","Courier New",monospace;font-size:13px;letter-spacing:.34em;color:#8a8271;margin-top:16px}
+.HeroSub{font-size:17px;color:#4f493d;margin-top:18px;letter-spacing:.04em}
+.HeroBar{pointer-events:auto;display:flex;align-items:center;gap:16px;width:700px;margin-top:36px;padding:16px 18px 16px 22px;background:#fbf8ef;border:1px solid rgba(120,100,70,.18);border-radius:22px;box-shadow:0 20px 44px rgba(74,58,36,.14);transition:transform .3s,box-shadow .3s}
+.HeroBar:hover{transform:translateY(-3px);box-shadow:0 26px 52px rgba(74,58,36,.2)}
+.HeroBarPlus{font-size:24px;color:#a63d2b;line-height:1}
+.HeroBarText{flex:1;text-align:left;font-size:16px;color:#2f2a22;letter-spacing:.04em}
+.HeroBarMeta{font-family:"Consolas","Courier New",monospace;font-size:12px;color:#8a8271;letter-spacing:.08em}
+.HeroBarGo{width:42px;height:42px;border-radius:50%;background:#1d1b17;color:#f3efe2;display:flex;align-items:center;justify-content:center;font-size:18px;transition:background .25s}
+.HeroBar:hover .HeroBarGo{background:#a63d2b}
+.HeroHint{display:flex;gap:34px;margin-top:20px;font-family:"Consolas","Courier New",monospace;font-size:12px;color:#8a8271;letter-spacing:.08em}
+.HeroScroll{position:absolute;left:0;right:0;bottom:20px;z-index:2;text-align:center;font-family:"Consolas","Courier New",monospace;font-size:11px;letter-spacing:.24em;color:#9a927f;pointer-events:none}
+.Sec{padding:110px 0 114px;border-bottom:1px solid #d6cfbb;position:relative;scroll-margin-top:72px}
+.SecHead{margin-bottom:56px}
+.SecHead.Center{text-align:center}
+.SecHead.Center .SecDesc{margin-left:auto;margin-right:auto}
+.SecNo{font-family:"Consolas","Courier New",monospace;font-size:12px;letter-spacing:.22em;color:#a63d2b;margin-bottom:16px}
+.SecTitle{font-family:"Songti SC","STSong","SimSun",serif;font-size:48px;line-height:1.32;font-weight:700;letter-spacing:.03em;color:#1d1b17}
+.SecDesc{font-size:16px;line-height:1.95;color:#4f493d;max-width:700px;margin-top:20px}
+.Split{display:flex;align-items:center;gap:56px}
+.SplitText{width:420px;flex:none}
+.SplitText .SecTitle{font-size:42px}
+.SplitText .SecDesc{margin-top:20px;font-size:15px}
+.SecNote{margin-top:16px;font-size:14px;line-height:1.9;color:#7a7263;padding-top:14px;border-top:1px solid #d6cfbb}
+.Split.Flip{flex-direction:row-reverse}
+.Card{flex:1;background:#fbf8ef;border:1px solid #c9c1ad;padding:34px 36px;box-shadow:0 16px 40px rgba(74,58,36,.07)}
+.CardTop{display:flex;justify-content:space-between;align-items:center;font-family:"Consolas","Courier New",monospace;font-size:12px;letter-spacing:.14em;color:#7a7263;padding-bottom:14px;border-bottom:1px solid #e4ddca}
+.CardIdx{color:#a63d2b}
+.SceneBody{display:flex;gap:68px;align-items:flex-start}
+.SceneText{width:480px;flex:none}
+.SceneText p{font-size:16px;line-height:2.05;color:#3a352b;margin-bottom:22px}
+.SceneQuote{margin-top:30px;padding-top:24px;border-top:1px solid #c9c1ad;font-family:"Songti SC","STSong","SimSun",serif;font-size:24px;line-height:1.7;letter-spacing:.04em;color:#a63d2b}
+.StatGrid{flex:1;display:flex;flex-wrap:wrap;gap:0 40px}
+.Stat{width:206px;border-top:1px solid #bdb49f;padding-top:18px;margin-bottom:40px}
+.StatNum{font-family:"Songti SC","STSong","SimSun",serif;font-size:58px;line-height:1.1;letter-spacing:.02em;color:#a63d2b}
+.Stat:nth-child(2) .StatNum,.Stat:nth-child(4) .StatNum{color:#1d1b17}
+.StatLabel{font-size:14px;line-height:1.75;color:#3a352b;margin-top:10px;min-height:49px}
+.StatSrc{font-family:"Consolas","Courier New",monospace;font-size:11px;letter-spacing:.08em;color:#8a8271;margin-top:10px}
+.StatSource{width:100%;font-family:"Consolas","Courier New",monospace;font-size:11px;letter-spacing:.08em;color:#8a8271;padding-top:14px;border-top:1px solid #d6cfbb}
+.QuizPhrase{font-family:"Songti SC","STSong","SimSun",serif;font-size:44px;letter-spacing:.08em;text-align:center;padding:40px 0 34px;color:#1d1b17}
+.Blank{display:inline-block;width:60px;height:1em;border-bottom:2px solid #a63d2b;margin:0 10px;vertical-align:-4px}
+.ChoiceRow{display:flex;gap:14px}
+.Choice{flex:1;padding:20px 0;font-family:"Songti SC","STSong","SimSun",serif;font-size:38px;background:#fbf8ef;border:1px solid #c9c1ad;color:#1d1b17;transition:border-color .25s,color .25s,background .25s}
+.Choice:hover{border-color:#a63d2b;color:#a63d2b}
+.Choice.Selected{background:#a63d2b;border-color:#a63d2b;color:#fbf8ef}
+.Feedback{min-height:32px;font-size:14px;line-height:1.8;color:#a63d2b;margin-top:18px}
+.CardActions{display:flex;justify-content:flex-end;margin-top:22px}
+.Input{width:100%;margin-top:26px;padding:16px 4px;font-size:24px;color:#1d1b17;background:transparent;border:0;border-bottom:1px solid #b9b09b;outline:none;letter-spacing:.06em;font-family:"Songti SC","STSong","SimSun",serif}
+.Input::placeholder{color:#a39b88;font-size:20px}
+.Input:focus{border-bottom-color:#a63d2b}
+.CardLabel{font-family:"Consolas","Courier New",monospace;font-size:12px;letter-spacing:.14em;color:#7a7263;margin-top:30px;padding-bottom:12px;border-bottom:1px solid #e4ddca}
+.SuggestRow{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;min-height:46px;align-items:center}
+.SuggestChip{padding:9px 16px;font-size:16px;color:#2f2a22;background:#f3efe2;border:1px solid #d6cfbb;transition:border-color .2s,color .2s,background .2s}
+.SuggestChip:hover{border-color:#a63d2b;color:#a63d2b}
+.SuggestChip.Active{border-color:#a63d2b;color:#a63d2b;background:#f7ece6}
+.Note{font-size:13px;color:#8a8271;line-height:1.8}
+.Btn{display:inline-block;padding:12px 26px;font-size:14px;letter-spacing:.08em;border:1px solid #1d1b17;transition:background .25s,color .25s,border-color .25s}
+.Btn:disabled{opacity:.35;cursor:not-allowed}
+.BtnLine{background:transparent;color:#1d1b17}
+.BtnLine:hover:not(:disabled){background:#1d1b17;color:#fbf8ef}
+.BtnSolid{background:#a63d2b;border-color:#a63d2b;color:#fbf8ef}
+.BtnSolid:hover{background:#7e2c1f;border-color:#7e2c1f}
+.BtnGhost{background:transparent;color:#a63d2b;border-color:#a63d2b}
+.BtnGhost:hover{background:#a63d2b;color:#fbf8ef}
+.TextBtn{font-size:13px;color:#7a7263;text-decoration:underline;text-underline-offset:4px;padding:6px 0;transition:color .2s}
+.TextBtn:hover{color:#a63d2b}
+.WriteCard{display:flex;gap:44px;padding:34px 36px;align-items:stretch}
+.PadCol{width:520px;flex:none}
+.PadTop{display:flex;justify-content:space-between;align-items:center;font-family:"Consolas","Courier New",monospace;font-size:12px;letter-spacing:.1em;color:#7a7263;margin-bottom:14px}
+.PadWrap{position:relative;height:368px;background:#fdfaf2;border:1px solid #c9c1ad;overflow:hidden}
+.PadWrap canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.WriteInfo{flex:1;display:flex;flex-direction:column;min-width:0}
+.TimerRow{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #e4ddca;font-family:"Consolas","Courier New",monospace;font-size:12px;letter-spacing:.12em;color:#7a7263}
+.Timer{font-family:"Consolas","Courier New",monospace;font-size:30px;color:#a63d2b;letter-spacing:.04em}
+.WordLine{display:flex;align-items:baseline;justify-content:space-between;padding:26px 0 22px}
+.Pinyin{font-size:40px;letter-spacing:.1em;color:#2f2a22;font-family:"Helvetica Neue",Arial,"Microsoft YaHei",sans-serif;font-weight:300}
+.Answer{font-family:"Songti SC","STSong","SimSun",serif;font-size:44px;letter-spacing:.12em;color:#a63d2b;opacity:0;transition:opacity .5s}
+.Answer.Show{opacity:1}
+.JudgeRow{display:none;gap:12px;margin-bottom:20px}
+.JudgeRow.Show{display:flex}
+.JudgeBtn{flex:1;padding:12px 0;font-size:14px;border:1px solid #c9c1ad;background:#f3efe2;color:#2f2a22;transition:border-color .2s,color .2s,background .2s}
+.JudgeBtn:hover{border-color:#a63d2b;color:#a63d2b}
+.EchoLine{font-size:14px;line-height:1.9;color:#4f493d;border-top:1px solid #e4ddca;padding-top:16px;min-height:72px}
+.WriteActions{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;align-items:center}
+.WordSea{position:relative;height:430px;margin-top:4px;border-top:1px solid #c9c1ad;border-bottom:1px solid #c9c1ad;background:rgba(251,248,239,.55);overflow:hidden}
+.Word{position:absolute;font-family:"Songti SC","STSong","SimSun",serif;color:#1d1b17;letter-spacing:.06em;line-height:1;transition:color .45s,opacity .45s,letter-spacing .45s;white-space:nowrap}
+.Word.Gone{color:#a39b88;font-family:"Consolas","Courier New",monospace;letter-spacing:.04em;opacity:.78}
+.Word.Back{color:#a63d2b}
+.W1{left:6%;top:16%;font-size:44px}
+.W2{left:27%;top:52%;font-size:30px}
+.W3{left:44%;top:14%;font-size:26px;color:#7a7263}
+.W4{left:58%;top:58%;font-size:50px;color:#a63d2b}
+.W5{left:74%;top:18%;font-size:34px}
+.W6{left:82%;top:52%;font-size:26px;color:#7a7263}
+.W7{left:16%;top:72%;font-size:32px}
+.W8{left:46%;top:76%;font-size:38px}
+.WordActions{display:flex;gap:14px;margin-top:34px}
+.Words .EchoLine{margin-top:26px;max-width:760px}
+.SummaryCard{width:760px;margin:0 auto;text-align:left;padding:32px 40px;flex:none}
+.SummaryList{margin-top:8px}
+.SummaryItem{padding:14px 0;border-bottom:1px solid #e4ddca;font-size:14px;line-height:1.8;color:#3a352b;display:flex;gap:18px;align-items:baseline}
+.SummaryItem:last-child{border-bottom:0}
+.SummaryTime{font-family:"Consolas","Courier New",monospace;font-size:11px;color:#a39b88;letter-spacing:.06em;flex:none;width:44px}
+.Closing{font-family:"Songti SC","STSong","SimSun",serif;font-size:28px;letter-spacing:.08em;color:#1d1b17;margin-top:52px;text-align:center}
+.EchoActions{display:flex;justify-content:center;gap:16px;margin-top:36px}
+.Footer{border-top:1px solid #c9c1ad;padding:28px 0;text-align:center;font-family:"Consolas","Courier New",monospace;font-size:12px;letter-spacing:.12em;color:#8a8271}
+.LedgerBtn{position:fixed;right:24px;bottom:24px;z-index:50;display:flex;align-items:center;gap:8px;padding:10px 18px;background:#fbf8ef;border:1px solid #b9b09b;border-radius:22px;font-size:13px;letter-spacing:.06em;color:#2f2a22;box-shadow:0 10px 26px rgba(74,58,36,.16);transition:border-color .25s,color .25s}
+.LedgerBtn:hover{border-color:#a63d2b;color:#a63d2b}
+.LedgerCount{font-family:"Consolas","Courier New",monospace;font-size:11px;color:#a63d2b;background:#f3efe2;border-radius:10px;padding:1px 7px}
+.Modal{display:none;position:fixed;inset:0;z-index:60;background:rgba(29,27,23,.55);align-items:center;justify-content:center;padding:40px}
+.Modal.Show{display:flex}
+.ModalBox{width:580px;max-height:72vh;overflow:auto;background:#fbf8ef;border:1px solid #c9c1ad;padding:30px 36px;box-shadow:0 30px 70px rgba(0,0,0,.25)}
+.ModalHead{display:flex;justify-content:space-between;align-items:center;font-family:"Songti SC","STSong","SimSun",serif;font-size:20px;letter-spacing:.06em;color:#1d1b17;padding-bottom:14px;border-bottom:1px solid #e4ddca}
+.ModalClose{font-size:26px;line-height:1;color:#7a7263;padding:0 4px}
+.ModalClose:hover{color:#a63d2b}
+.LogItem{border-bottom:1px solid #e4ddca;padding:14px 0;font-size:14px;line-height:1.8;color:#3a352b}
+.LogItem:last-child{border-bottom:0}
+.LogMeta{display:block;font-family:"Consolas","Courier New",monospace;font-size:11px;color:#a39b88;margin-bottom:4px;letter-spacing:.06em}
+@media (max-width:1119px){
+  .Page{width:100%}
+  .Wrap{width:auto;margin:0 40px}
+  .HeroTitle{font-size:128px}
+  .HeroBar{width:640px;max-width:100%}
+  .Sec{padding:96px 0 100px}
+  .Split{gap:44px}
+  .SplitText{width:360px}
+  .SplitText .SecTitle{font-size:36px}
+  .SceneBody{gap:44px}
+  .SceneText{width:42%}
+  .StatGrid{gap:0 32px}
+  .Stat{width:calc(50% - 16px)}
+  .Card{padding:30px 30px}
+  .WriteCard{gap:32px;padding:30px 30px}
+  .PadCol{width:48%}
+  .PadWrap{height:320px}
+  .Pinyin{font-size:32px}
+  .Answer{font-size:36px}
+  .SummaryCard{width:100%}
+}
+@media (max-width:900px){
+  .Split,.Split.Flip{flex-direction:column;align-items:stretch;gap:34px}
+  .SplitText{width:100%}
+  .SplitText .SecTitle{font-size:38px}
+  .SplitText .SecDesc{font-size:15px}
+  .SceneBody{flex-direction:column;gap:36px}
+  .SceneText{width:100%}
+  .WriteCard{flex-direction:column;gap:28px}
+  .PadCol{width:100%}
+  .PadWrap{height:330px}
+  .SummaryCard{width:100%}
+  .HeroTitle{font-size:108px}
+  .Sec{padding:84px 0 88px}
+  .SecTitle{font-size:40px}
+  .SecHead{margin-bottom:40px}
+  .StatGrid{gap:0 36px}
+  .Stat{width:calc(50% - 18px)}
+}
+@media (max-width:640px){
+  .Wrap{margin:0 20px}
+  .TopbarIn{height:auto;flex-direction:column;align-items:flex-start;gap:8px;padding:13px 0}
+  .BrandCn{font-size:19px}
+  .BrandEn{font-size:10px}
+  .Nav{gap:16px;flex-wrap:wrap}
+  .Nav a{font-size:12px;padding:2px 0}
+  .Nav a i{display:none}
+  .Hero,.Sec{scroll-margin-top:92px}
+  .Hero{height:auto;min-height:620px}
+  .HeroContent{height:auto;min-height:620px;padding-top:296px;padding-bottom:56px}
+  .HeroKicker{font-size:10px;letter-spacing:.16em;margin-bottom:12px}
+  .HeroTitle{font-size:72px}
+  .HeroEn{font-size:10px;letter-spacing:.2em;margin-top:12px}
+  .HeroSub{font-size:14px;margin-top:14px;padding:0 6px;line-height:1.8}
+  .HeroBar{width:100%;margin-top:28px;padding:13px 13px 13px 16px;gap:10px;border-radius:18px}
+  .HeroBarPlus{font-size:20px}
+  .HeroBarText{font-size:14px}
+  .HeroBarMeta{display:none}
+  .HeroBarGo{width:36px;height:36px;font-size:16px;flex:none}
+  .HeroHint{flex-direction:column;gap:6px;margin-top:16px;font-size:10px;letter-spacing:.04em}
+  .HeroScroll{display:none}
+  .Sec{padding:64px 0 68px}
+  .SecHead{margin-bottom:32px}
+  .SecNo{font-size:11px;margin-bottom:10px}
+  .SecTitle{font-size:31px;line-height:1.35}
+  .SecDesc{font-size:14px;line-height:1.9;margin-top:14px}
+  .Split,.Split.Flip{gap:28px}
+  .SplitText .SecTitle{font-size:31px}
+  .SplitText .SecDesc{font-size:14px}
+  .SecNote{font-size:13px;margin-top:14px;padding-top:12px}
+  .SceneBody{gap:30px}
+  .SceneText p{font-size:14px;line-height:1.95;margin-bottom:16px}
+  .SceneQuote{font-size:20px;margin-top:24px;padding-top:18px;line-height:1.75}
+  .StatGrid{gap:0 18px}
+  .Stat{width:calc(50% - 9px);margin-bottom:26px;padding-top:14px}
+  .StatNum{font-size:42px}
+  .StatLabel{font-size:13px;line-height:1.7;min-height:0;margin-top:8px}
+  .StatSrc{font-size:10px;margin-top:8px;letter-spacing:.04em}
+  .StatSource{font-size:10px;padding-top:12px;letter-spacing:.04em}
+  .Card{padding:24px 20px}
+  .CardTop{font-size:11px;padding-bottom:12px}
+  .QuizPhrase{font-size:30px;padding:26px 0 22px}
+  .Blank{width:44px;margin:0 6px}
+  .ChoiceRow{gap:10px}
+  .Choice{font-size:30px;padding:15px 0}
+  .Feedback{font-size:13px;min-height:28px;margin-top:14px}
+  .CardActions{margin-top:16px}
+  .Btn{padding:11px 20px;font-size:13px}
+  .Input{font-size:20px;margin-top:18px;padding:13px 2px}
+  .Input::placeholder{font-size:16px}
+  .CardLabel{margin-top:22px;padding-bottom:10px}
+  .SuggestRow{gap:8px;margin-top:14px;min-height:40px}
+  .SuggestChip{font-size:13px;padding:8px 11px}
+  .WriteCard{gap:22px;padding:24px 20px}
+  .PadTop{font-size:11px;letter-spacing:.04em;margin-bottom:10px}
+  .PadWrap{height:290px}
+  .TimerRow{padding-bottom:12px;font-size:11px}
+  .Timer{font-size:26px}
+  .WordLine{padding:18px 0 16px}
+  .Pinyin{font-size:28px}
+  .Answer{font-size:32px}
+  .JudgeRow{gap:10px;margin-bottom:16px}
+  .JudgeBtn{padding:11px 0;font-size:13px}
+  .EchoLine{font-size:13px;min-height:0;padding-top:14px}
+  .WriteActions{padding-top:14px}
+  .TextBtn{font-size:12px}
+  .WordSea{height:360px}
+  .W1{left:4%;top:10%;font-size:32px}
+  .W2{left:10%;top:44%;font-size:22px}
+  .W3{left:68%;top:8%;font-size:20px}
+  .W4{left:50%;top:56%;font-size:36px}
+  .W5{left:68%;top:34%;font-size:26px}
+  .W6{left:70%;top:74%;font-size:20px}
+  .W7{left:8%;top:74%;font-size:24px}
+  .W8{left:38%;top:84%;font-size:28px}
+  .WordActions{gap:12px;margin-top:24px}
+  .Words .EchoLine{margin-top:20px}
+  .SummaryCard{padding:22px 20px}
+  .SummaryItem{font-size:13px;gap:12px;padding:12px 0}
+  .SummaryTime{width:38px;font-size:10px}
+  .Closing{font-size:20px;line-height:1.75;margin-top:34px;letter-spacing:.05em}
+  .EchoActions{flex-direction:column;align-items:center;gap:12px;margin-top:28px}
+  .Footer{padding:22px 0;font-size:11px}
+  .LedgerBtn{right:14px;bottom:14px;padding:8px 14px;font-size:12px}
+  .Modal{padding:20px 14px}
+  .ModalBox{width:100%;padding:22px 20px;max-height:78vh}
+  .ModalHead{font-size:17px;padding-bottom:12px}
+  .LogItem{font-size:13px;padding:12px 0}
+}
