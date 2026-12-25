@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>输入之间｜提笔忘字 · 一次书写观察</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="Page" id="Page">
+
+<header class="Topbar">
+  <div class="Wrap TopbarIn">
+    <a class="Brand" href="#cover">
+      <span class="BrandCn">输入之间</span>
+      <span class="BrandEn">INPUT / ECHO</span>
+    </a>
+    <nav class="Nav">
+      <a href="#scene"><i>02</i>现象</a>
+      <a href="#choice"><i>03</i>选择</a>
+      <a href="#suggest"><i>04</i>候选</a>
+      <a href="#write"><i>05</i>手写</a>
+      <a href="#words"><i>06</i>去留</a>
+      <a href="#echo"><i>07</i>回声</a>
+    </nav>
+  </div>
+</header>
+
+<section class="Hero" id="cover">
+  <canvas class="FishCanvas" id="FishCanvas"></canvas>
+  <div class="Wrap HeroContent">
+    <div class="HeroKicker">INPUT / ECHO · 2026 书写观察</div>
+    <h1 class="HeroTitle">提笔<em>忘</em>字</h1>
+    <div class="HeroEn">WHAT'S LEFT UNWRITTEN?</div>
+    <p class="HeroSub">当拼音输入法替我们记住所有字，你还愿意亲手写下一个吗？</p>
+    <a class="HeroBar" href="#write">
+      <span class="HeroBarPlus">＋</span>
+      <span class="HeroBarText">提笔写一个字，看看它还在不在</span>
+      <span class="HeroBarMeta">手写测试 · 5 秒</span>
+      <span class="HeroBarGo">↗</span>
+    </a>
+    <div class="HeroHint">
+      <span>轻点水面，看字群散开</span>
+      <span>整页由汉字与拼音字母组成</span>
+    </div>
+  </div>
+  <div class="HeroScroll">向下滚动 · SCROLL</div>
+</section>
+
+<section class="Sec Scene" id="scene">
+  <div class="Wrap">
+    <div class="SecHead">
+      <div class="SecNo">02 / 现象</div>
+      <h2 class="SecTitle">我们打字越来越快，<br>写字越来越慢。</h2>
+      <p class="SecDesc">拼音输入法越来越聪明，打两个字母，整句话就被推到了眼前。可当笔真正递到手里，很多人会停在第一个字上——不是不认识，是写不出来。</p>
+    </div>
+    <div class="SceneBody">
+      <div class="SceneText">
+        <p>小时候写生字，一笔一画抄满整页田字格。后来键盘取代了作业本，手机取代了便签纸，我们认识了更多的词，却越来越少地想起它们长什么样。</p>
+        <p>这种卡住的感觉有一个大家都很熟悉的名字：提笔忘字。</p>
+        <div class="SceneQuote">不是不识字，<br>是手和字之间，忽然隔了一层屏幕。</div>
+      </div>
+      <div class="StatGrid">
+        <div class="Stat">
+          <div class="StatNum">98.8%</div>
+          <div class="StatLabel">受访者坦言曾遇到过提笔忘字的情况</div>
+          <div class="StatSrc">2013 年 · 2517 人参与</div>
+        </div>
+        <div class="Stat">
+          <div class="StatNum">38.9%</div>
+          <div class="StatLabel">受访者平时经常手写汉字</div>
+          <div class="StatSrc">2013 年 · 2517 人参与</div>
+        </div>
+        <div class="Stat">
+          <div class="StatNum">61.4%</div>
+          <div class="StatLabel">受访者表示「提笔忘字」是写字时最常遇到的问题</div>
+          <div class="StatSrc">2017 年 · 2002 人参与</div>
+        </div>
+        <div class="Stat">
+          <div class="StatNum">37.1%</div>
+          <div class="StatLabel">受访者每天都会写字</div>
+          <div class="StatSrc">2017 年 · 2002 人参与</div>
+        </div>
+        <div class="StatSource">数据来源：中国青年报社会调查中心 2013 年、2017 年调查</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="Sec ChoiceSec" id="choice">
+  <div class="Wrap Split">
+    <div class="SplitText">
+      <div class="SecNo">03 / 选择的开始</div>
+      <h2 class="SecTitle">你输入的，<br>是你想要的字吗？</h2>
+      <p class="SecDesc">有些选择看起来微不足道。但每一次交给系统决定，都可能让表达偏离原来的意思。</p>
+      <p class="SecNote">当候选框替你排列答案，你还会停下来确认吗？</p>
+    </div>
+    <div class="Card QuizCard">
+      <div class="CardTop"><span>请选择合适的字</span><span class="CardIdx">01 / 03</span></div>
+      <div class="QuizPhrase" id="QuizPhrase">他认真<span class="Blank"></span>听着</div>
+      <div class="ChoiceRow" id="QuizChoices">
+        <button class="Choice" data-v="的">的</button>
+        <button class="Choice" data-v="地">地</button>
+        <button class="Choice" data-v="得">得</button>
+      </div>
+      <div class="Feedback" id="QuizFeedback">选一个你认为准确的字。</div>
+      <div class="CardActions">
+        <button class="Btn BtnLine" id="NextChoice" disabled>继续 · 候选 →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="Sec Suggest" id="suggest">
+  <div class="Wrap Split Flip">
+    <div class="SplitText">
+      <div class="SecNo">04 / 被推荐的表达</div>
+      <h2 class="SecTitle">你还没说完，<br>它已经替你接上。</h2>
+      <p class="SecDesc">试着输入两个字，<br>看看候选词如何把一句话带向某个方向。</p>
+      <p class="SecNote">推荐并不等于你的原意。<br>高频答案更容易被看见，也更容易被接受。</p>
+    </div>
+    <div class="Card TypeCard">
+      <div class="CardTop"><span>输入框</span><span class="CardIdx">02 / 03</span></div>
+      <input class="Input" id="TypeInput" type="text" placeholder="在这里输入两个字，比如「今天」" autocomplete="off">
+      <div class="CardLabel">候选推荐</div>
+      <div class="SuggestRow" id="Suggestions"><span class="Note">输入后，候选词会出现在这里。</span></div>
+      <div class="Feedback" id="TypeFeedback"></div>
+      <div class="CardActions">
+        <button class="Btn BtnLine" id="NextSuggest" disabled>继续 · 手写 →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="Sec Write" id="write">
+  <div class="Wrap">
+    <div class="SecHead Center">
+      <div class="SecNo">05 / 提笔忘字</div>
+      <h2 class="SecTitle">你还记得，<br>它应该怎么写吗？</h2>
+      <p class="SecDesc">请在米字格里写下这个字。进入这一屏的瞬间，五秒倒计时便开始。</p>
+    </div>
+    <div class="Card WriteCard">
+      <div class="PadCol">
+        <div class="PadTop"><span>米字格 · 用鼠标或手指书写</span><button class="TextBtn" id="ClearPad">擦掉重写</button></div>
+        <div class="PadWrap"><canvas id="Pad"></canvas></div>
+      </div>
+      <div class="WriteInfo">
+        <div class="TimerRow"><span>本轮手写倒计时</span><span class="Timer" id="Timer">05.0</span></div>
+        <div class="WordLine"><span class="Pinyin" id="Pinyin">yóu yù</span><span class="Answer" id="Answer">犹豫</span></div>
+        <div class="JudgeRow" id="Judge">
+          <button class="JudgeBtn" id="YesWrite">我写对了</button>
+          <button class="JudgeBtn" id="NoWrite">我没写对</button>
+        </div>
+        <div class="EchoLine" id="WriteEcho">倒计时开始。先写下你记得的样子。</div>
+        <div class="WriteActions">
+          <button class="TextBtn" id="NewWord">换一个词</button>
+          <button class="Btn BtnLine" id="NextWrite" disabled>继续 · 去留 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="Sec Words" id="words">
+  <div class="Wrap">
+    <div class="SecHead">
+      <div class="SecNo">06 / 词语的去留</div>
+      <h2 class="SecTitle">有些话被删掉，<br>有些话终于浮出来。</h2>
+      <p class="SecDesc">点下面的按钮，看一个词怎样退成一串拼音，又怎样被重新写回来。</p>
+    </div>
+    <div class="WordSea" id="WordSea">
+      <span class="Word W1" data-word="想念" data-py="xiǎng niàn" data-state="word">想念</span>
+      <span class="Word W2 Gone" data-word="沉默" data-py="chén mò" data-state="gone">chén mò</span>
+      <span class="Word W3" data-word="不安" data-py="bù ān" data-state="word">不安</span>
+      <span class="Word W4" data-word="温柔" data-py="wēn róu" data-state="word">温柔</span>
+      <span class="Word W5" data-word="愤怒" data-py="fèn nù" data-state="word">愤怒</span>
+      <span class="Word W6" data-word="遗憾" data-py="yí hàn" data-state="word">遗憾</span>
+      <span class="Word W7" data-word="自由" data-py="zì yóu" data-state="word">自由</span>
+      <span class="Word W8" data-word="算了" data-py="suàn le" data-state="word">算了</span>
+    </div>
+    <div class="WordActions">
+      <button class="Btn BtnSolid" id="DeleteWord">删去一个词</button>
+      <button class="Btn BtnGhost" id="SaveWord">救回一个词</button>
+    </div>
+    <div class="EchoLine" id="WordEcho">词语的去留，也是一种选择。</div>
+  </div>
+</section>
+
+<section class="Sec Echo" id="echo">
+  <div class="Wrap">
+    <div class="SecHead Center">
+      <div class="SecNo">07 / 回到书写</div>
+      <h2 class="SecTitle">当候选框消失，<br>你还愿意亲手写吗？</h2>
+      <p class="SecDesc">输入法替我们节省时间，也在悄悄改变我们与文字相处的方式。重新开始时，请从手写开始。</p>
+    </div>
+    <div class="Card SummaryCard">
+      <div class="CardTop"><span>本次实验留下的回声</span><span class="CardIdx">ECHO LOG</span></div>
+      <div class="SummaryList" id="Summary"><div class="Note">你的选择会留在回声账本里。</div></div>
+    </div>
+    <div class="Closing">表达不是候选项。<br>它属于正在思考的你。</div>
+    <div class="EchoActions">
+      <button class="Btn BtnGhost" id="Restart">重新开始 · 从手写开始</button>
+      <button class="Btn BtnSolid" id="Finish">回到封面</button>
+    </div>
+  </div>
+</section>
+
+<footer class="Footer"><div class="Wrap">©2026 输入之间</div></footer>
+
+<button class="LedgerBtn" id="LedgerBtn">回声账本 <span class="LedgerCount" id="LedgerCount">0</span></button>
+
+<div class="Modal" id="LedgerModal">
+  <div class="ModalBox">
+    <div class="ModalHead"><span>回声账本 / ECHO LOG</span><button class="ModalClose" id="CloseLedger">×</button></div>
+    <div class="LogList" id="Logs"><div class="Note">每一次选择，都会留下不同的回声。</div></div>
+  </div>
+</div>
+
+</div>
+<script src="js/script.js"></script>
+</body>
+</html>
